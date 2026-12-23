@@ -106,15 +106,15 @@ namespace PowerApps.Samples
                     sleepDurationProvider: (count, response, context) =>
                     {
                         int seconds;
-                        HttpResponseHeaders headers = response.Result.Headers;
+                        // 通信そのものが失敗したとき (HttpRequestException) は、応答が無い
+                        HttpResponseHeaders? headers = response.Result?.Headers;
 
                         // Use the value of the Retry-After header if it exists
                         // See https://docs.microsoft.com/en-us/power-apps/developer/data-platform/api-limits#retry-operations
 
-                        if (headers.Contains("Retry-After"))
+                        if (headers?.RetryAfter?.Delta is TimeSpan delta)
                         {
-
-                            seconds = int.Parse(headers.GetValues("Retry-After").FirstOrDefault());
+                            seconds = (int)Math.Ceiling(delta.TotalSeconds);
                         }
                         else
                         {
@@ -144,7 +144,7 @@ namespace PowerApps.Samples
         /// <param name="request">The request to send.</param>
         /// <returns>The response from the HttpClient</returns>
         /// <exception cref="Exception"></exception>
-        public async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request)
+        public async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken = default)
         {
             // Set the access token using the function from the Config passed to the constructor
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", await config.GetAccessToken());
@@ -153,7 +153,7 @@ namespace PowerApps.Samples
             // Get the named HttpClient from the IHttpClientFactory
             var client = GetHttpClientFactory().CreateClient(WebAPIClientName);
 
-            HttpResponseMessage response = await client.SendAsync(request);
+            HttpResponseMessage response = await client.SendAsync(request, cancellationToken);
 
             //SampleGenerator.WriteHttpSample(request, response, BaseAddress, "LOCAL PATH");
 
@@ -172,9 +172,9 @@ namespace PowerApps.Samples
         /// <typeparam name="T">The type derived from HttpResponseMessage</typeparam>
         /// <param name="request">The request</param>
         /// <returns></returns>
-        public async Task<T> SendAsync<T>(HttpRequestMessage request) where T : HttpResponseMessage
+        public async Task<T> SendAsync<T>(HttpRequestMessage request, CancellationToken cancellationToken = default) where T : HttpResponseMessage
         {
-            HttpResponseMessage response = await SendAsync(request);
+            HttpResponseMessage response = await SendAsync(request, cancellationToken);
 
             // 'As' method is Extension of HttpResponseMessage see Extensions.cs
             return response.As<T>();

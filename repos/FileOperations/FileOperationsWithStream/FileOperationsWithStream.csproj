@@ -3,6 +3,9 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net6.0</TargetFramework>
+    <!-- .NET 6 のランタイムが無い PC では、入っている新しい版で動かす -->
+    <RollForward>Major</RollForward>
+    <UserSecretsId>PowerPlatform-CSharp-FileOperations</UserSecretsId>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
@@ -12,10 +15,11 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Compile>
     <Compile Include="..\Utility.cs" Link="Utility.cs" />
+    <Compile Include="..\ChunkedFileUploader.cs" Link="ChunkedFileUploader.cs" />
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="..\..\appsettings.json" Link="appsettings.json">
+    <Content Include="..\..\appsettings.json" Link="appsettings.json" Condition="Exists('..\..\appsettings.json')">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

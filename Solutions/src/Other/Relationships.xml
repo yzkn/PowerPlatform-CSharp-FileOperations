@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EntityRelationship Name="business_unit_ya_myfile" />
+  <EntityRelationship Name="FileAttachment_ya_MyFile_ya_File" />
+  <EntityRelationship Name="lk_ya_myfile_createdby" />
+  <EntityRelationship Name="lk_ya_myfile_modifiedby" />
+  <EntityRelationship Name="owner_ya_myfile" />
+  <EntityRelationship Name="team_ya_myfile" />
+  <EntityRelationship Name="user_ya_myfile" />
+</EntityRelationships>
