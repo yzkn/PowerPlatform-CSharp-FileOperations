@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AppModuleSiteMap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SiteMapUniqueName>ya_MyFileViewer</SiteMapUniqueName>
+  <EnableCollapsibleGroups>False</EnableCollapsibleGroups>
+  <ShowHome>True</ShowHome>
+  <ShowPinned>True</ShowPinned>
+  <ShowRecents>True</ShowRecents>
+  <SiteMap IntroducedVersion="7.0.0.0">
+    <Area Id="area_myfile" ShowGroups="true" IntroducedVersion="7.0.0.0">
+      <Titles>
+        <Title LCID="1041" Title="MyFile" />
+      </Titles>
+      <Group Id="group_myfile" IntroducedVersion="7.0.0.0" IsProfile="false">
+        <Titles>
+          <Title LCID="1041" Title="ファイル" />
+        </Titles>
+        <SubArea Id="subarea_myfile" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="ya_myfile" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
+      </Group>
+    </Area>
+  </SiteMap>
+  <LocalizedNames>
+    <LocalizedName description="MyFile 確認" languagecode="1041" />
+  </LocalizedNames>
+</AppModuleSiteMap>
